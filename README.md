@@ -64,6 +64,11 @@ Tacet to YouTube Music w osobnym oknie z własną ciemną belką, ikoną w zasob
 
 Instalator jest w [Releases](https://github.com/Arder1980/Tacet/releases/latest) i nie wymaga uprawnień administratora. Pliki nie mają płatnego podpisu, więc SmartScreen może ostrzec: *Więcej informacji*, potem *Uruchom mimo to*. Logujesz się na stronie Google, program nie widzi hasła i niczego nie zbiera.
 
+## Authors
+
+- [Arder1980](https://github.com/Arder1980): idea, direction and testing
+- Claude (Anthropic): design and code
+
 ## Licence
 
-[MIT](LICENSE). Tacet is an independent project, not affiliated with or endorsed by Google or YouTube. YouTube Music is a trademark of Google LLC.
+[MIT](LICENSE). Tacet is an independent project, not affiliated with or endorsed by Google or YouTube. YouTube Music is a trademark of Google LLC. The thumb icon comes from Material Icons by Google (Apache 2.0).

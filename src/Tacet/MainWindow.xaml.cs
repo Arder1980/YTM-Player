@@ -32,7 +32,7 @@ public sealed partial class MainWindow : Window
         Handle = WinRT.Interop.WindowNative.GetWindowHandle(this);
 
         ExtendsContentIntoTitleBar = true;
-        Native.HideBorder(Handle);
+        Native.SetFrameColor(Handle, 0x212121); // as the title bar
         SetTitleBar(DragArea);
         var bar = AppWindow.TitleBar;
         bar.PreferredHeightOption = TitleBarHeightOption.Tall;
@@ -273,16 +273,38 @@ public sealed partial class MainWindow : Window
         menu.Items.Add(sleep);
         menu.Items.Add(new MenuFlyoutSeparator());
 
-        var project = new MenuFlyoutItem { Text = S.Project };
-        project.Click += (_, _) => _ = Windows.System.Launcher.LaunchUriAsync(new("https://github.com/Arder1980/Tacet"));
-        menu.Items.Add(project);
-        menu.Items.Add(new MenuFlyoutItem { Text = S.Version(Assembly.GetExecutingAssembly().GetName().Version!.ToString(3)), IsEnabled = false });
+        var about = new MenuFlyoutItem { Text = S.About };
+        about.Click += (_, _) => _ = ShowAboutAsync();
+        menu.Items.Add(about);
         var quit = new MenuFlyoutItem { Text = S.Quit };
         quit.Click += (_, _) => app.Quit();
         menu.Items.Add(quit);
 
         menu.Placement = FlyoutPlacementMode.BottomEdgeAlignedRight;
         menu.ShowAt(MenuButton);
+    }
+
+    private async Task ShowAboutAsync()
+    {
+        static TextBlock Line(string text, double size = 14, double opacity = 1) =>
+            new() { Text = text, FontSize = size, Opacity = opacity, TextWrapping = TextWrapping.Wrap };
+
+        var authors = Line(S.Authors);
+        authors.FontWeight = Microsoft.UI.Text.FontWeights.SemiBold;
+        authors.Margin = new(0, 14, 0, 0);
+        var small = Line(S.AboutSmall, 12, 0.65);
+        small.Margin = new(0, 14, 0, 0);
+        var panel = new StackPanel { Spacing = 4 };
+        panel.Children.Add(new Image { Source = Mark.Source, Width = 48, Height = 48, HorizontalAlignment = HorizontalAlignment.Left });
+        panel.Children.Add(Line(S.Version(Assembly.GetExecutingAssembly().GetName().Version!.ToString(3)), opacity: 0.65));
+        panel.Children.Add(authors);
+        panel.Children.Add(Line(S.AuthorIdea));
+        panel.Children.Add(Line(S.AuthorCode));
+        panel.Children.Add(small);
+        panel.Children.Add(new HyperlinkButton { Content = S.Project, NavigateUri = new("https://github.com/Arder1980/Tacet"), Padding = new(0), Margin = new(0, 10, 0, 0) });
+        var dialog = new ContentDialog { XamlRoot = Root.XamlRoot, RequestedTheme = ElementTheme.Dark, Title = "Tacet", Content = panel, CloseButtonText = S.Close };
+        try { await dialog.ShowAsync(); }
+        catch (System.Runtime.InteropServices.COMException e) { Log.Write(e); } // one is already open
     }
 
     private ToggleMenuFlyoutItem Toggle(string text, bool on, Action<bool> set)

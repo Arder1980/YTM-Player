@@ -49,7 +49,7 @@ public sealed partial class PopupWindow : Window
             (nint)(style | Native.WS_EX_TOOLWINDOW | Native.WS_EX_NOACTIVATE | Native.WS_EX_LAYERED));
         int round = 2, dark = 1;
         _ = Native.DwmSetWindowAttribute(_hwnd, 33, ref round, 4);
-        Native.HideBorder(_hwnd);
+        Native.SetFrameColor(_hwnd, 0x262626);
         SystemBackdrop = new DarkAcrylic();
         _ = Native.DwmSetWindowAttribute(_hwnd, 20, ref dark, 4);
 

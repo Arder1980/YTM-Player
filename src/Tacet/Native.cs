@@ -80,11 +80,14 @@ internal static partial class Native
         return LoadImageW(0, Path.Combine(AppContext.BaseDirectory, "Assets", file), 1, size, size, 0x10);
     }
 
-    /// <summary>Removes the thin line in the accent colour that Windows 11 draws around a window.</summary>
-    public static void HideBorder(nint hwnd)
+    /// <summary>
+    /// Paints the one-pixel window frame in the given colour (0xBBGGRR) instead of the Windows accent colour.
+    /// "No border" would leave an unpainted black line along the top edge.
+    /// </summary>
+    public static void SetFrameColor(nint hwnd, int color)
     {
-        var none = unchecked((int)0xFFFFFFFE); // DWMWA_COLOR_NONE
-        _ = DwmSetWindowAttribute(hwnd, 34 /* DWMWA_BORDER_COLOR */, ref none, 4);
+        _ = DwmSetWindowAttribute(hwnd, 34 /* DWMWA_BORDER_COLOR */, ref color, 4);
+        _ = DwmSetWindowAttribute(hwnd, 35 /* DWMWA_CAPTION_COLOR */, ref color, 4);
     }
 
     /// <summary>A full-screen game, film or presentation is running: no pop-ups then.</summary>

@@ -33,6 +33,13 @@ internal static class S
     public static string Seconds(int n) => T($"{n} seconds", $"{n} s");
     public static string Minutes(int n) => T($"{n} minutes", $"{n} min");
     public static string Project => T("Project page on GitHub", "Strona projektu na GitHubie");
+    public static string About => T("About Tacet", "O programie Tacet");
+    public static string Authors => T("Authors", "Autorzy");
+    public static string AuthorIdea => T("Arder1980: idea, direction and testing", "Arder1980: pomysł, kierunek i testy");
+    public static string AuthorCode => T("Claude (Anthropic): design and code", "Claude (Anthropic): projekt i kod");
+    public static string AboutSmall => T(
+        "MIT licence. Thumb icon: Material Icons by Google, Apache 2.0.\nAn independent project, not affiliated with Google or YouTube.",
+        "Licencja MIT. Ikona kciuka: Material Icons, Google, Apache 2.0.\nProjekt niezależny, niezwiązany z Google ani YouTube.");
     public static string Version(string v) => T($"Version {v}", $"Wersja {v}");
     public static string Pin => T("Keep on top", "Przypnij na wierzchu");
     public static string Unpin => T("Unpin", "Odepnij");
