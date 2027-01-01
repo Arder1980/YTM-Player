@@ -1,24 +1,31 @@
-using System.Globalization;
-
 namespace YtmPlayer;
 
 /// <summary>
-/// Interface texts. The language follows Windows; English is used for every language not listed here.
-/// To add one: append its code to <see cref="Codes"/> and a translation to the end of every line.
+/// Interface texts. The language follows Windows. Six languages are here, the others in Languages/xx.json;
+/// for any other language English is used. To add one, copy such a file and translate it.
 /// </summary>
 internal static class S
 {
     private static readonly string[] Codes = ["en", "pl", "de", "fr", "es", "it"];
-    private static int _lang = Math.Max(0, Array.IndexOf(Codes, CultureInfo.CurrentUICulture.TwoLetterISOLanguageName));
+    private static int _lang;
+    private static Dictionary<string, string>? _file;
+
+    static S() => Use(Languages.OfWindows);
+
+    /// <summary>Arabic reads from right to left.</summary>
+    public static bool RightToLeft { get; private set; }
 
     /// <summary>Overrides the language of Windows ("" keeps it).</summary>
     public static void Use(string? code)
     {
-        var i = Array.IndexOf(Codes, code?.ToLowerInvariant());
-        if (i >= 0) _lang = i;
+        code = code?.ToLowerInvariant() ?? "";
+        var i = Array.IndexOf(Codes, code);
+        var file = i < 0 && code.Length == 2 ? Languages.Load(code) : null;
+        if (i < 0 && file is null) return;
+        (_lang, _file, RightToLeft) = (Math.Max(0, i), file, code == "ar");
     }
 
-    private static string T(params string[] t) => t[_lang < t.Length ? _lang : 0];
+    private static string T(params string[] t) => _file is null ? t[_lang < t.Length ? _lang : 0] : _file.GetValueOrDefault(t[0], t[0]);
 
     public static string Open => T("Open YTM Player", "Otwórz YTM Player", "YTM Player öffnen", "Ouvrir YTM Player", "Abrir YTM Player", "Apri YTM Player");
     public static string ShowPopup => T("Show mini player", "Pokaż miniodtwarzacz", "Mini-Player anzeigen", "Afficher le mini-lecteur", "Mostrar el minirreproductor", "Mostra il mini player");
@@ -51,6 +58,7 @@ internal static class S
     public static string SleepEnd => T("At the end of this song", "Po tym utworze", "Nach diesem Titel", "À la fin de ce titre", "Al terminar esta canción", "Alla fine di questo brano");
     public static string Seconds(int n) => $"{n} s";
     public static string Minutes(int n) => $"{n} min";
+    public static string Thanks => T("Say thanks", "Podziękuj", "Danke sagen", "Dire merci", "Dar las gracias", "Di' grazie");
     public static string Project => T("Project page on GitHub", "Strona projektu na GitHubie", "Projektseite auf GitHub", "Page du projet sur GitHub", "Página del proyecto en GitHub", "Pagina del progetto su GitHub");
     public static string About => T("About YTM Player", "O programie YTM Player", "Über YTM Player", "À propos de YTM Player", "Acerca de YTM Player", "Informazioni su YTM Player");
     public static string Authors => T("Authors", "Autorzy", "Autoren", "Auteurs", "Autores", "Autori");

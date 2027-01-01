@@ -303,6 +303,8 @@ public sealed partial class MainWindow : Window
         panel.Children.Add(Line(S.AuthorCode));
         panel.Children.Add(small);
         panel.Children.Add(new HyperlinkButton { Content = S.Project, NavigateUri = new("https://github.com/Arder1980/YTM-Player"), Padding = new(0), Margin = new(0, 10, 0, 0) });
+        panel.Children.Add(new HyperlinkButton { Content = S.Thanks, NavigateUri = new("https://github.com/Arder1980/YTM-Player#say-thanks"), Padding = new(0), Margin = new(0, 6, 0, 0) });
+        if (S.RightToLeft) panel.FlowDirection = FlowDirection.RightToLeft;
         var dialog = new ContentDialog { XamlRoot = Root.XamlRoot, RequestedTheme = ElementTheme.Dark, Title = "YTM Player", Content = panel, CloseButtonText = S.Close };
         try { await dialog.ShowAsync(); }
         catch (System.Runtime.InteropServices.COMException e) { Log.Write(e); } // one is already open

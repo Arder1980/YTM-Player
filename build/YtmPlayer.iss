@@ -32,6 +32,12 @@ Name: "de"; MessagesFile: "compiler:Languages\German.isl"
 Name: "fr"; MessagesFile: "compiler:Languages\French.isl"
 Name: "es"; MessagesFile: "compiler:Languages\Spanish.isl"
 Name: "it"; MessagesFile: "compiler:Languages\Italian.isl"
+Name: "ar"; MessagesFile: "compiler:Languages\Arabic.isl"
+Name: "ja"; MessagesFile: "compiler:Languages\Japanese.isl"
+Name: "ko"; MessagesFile: "compiler:Languages\Korean.isl"
+Name: "pt"; MessagesFile: "compiler:Languages\BrazilianPortuguese.isl"
+Name: "ru"; MessagesFile: "compiler:Languages\Russian.isl"
+Name: "tr"; MessagesFile: "compiler:Languages\Turkish.isl"
 
 [CustomMessages]
 en.Autostart=Start YTM Player with Windows (in the notification area)
@@ -40,6 +46,12 @@ de.Autostart=YTM Player mit Windows starten (im Infobereich)
 fr.Autostart=Lancer YTM Player avec Windows (dans la zone de notification)
 es.Autostart=Iniciar YTM Player con Windows (en el área de notificación)
 it.Autostart=Avvia YTM Player con Windows (nell'area di notifica)
+ar.Autostart=تشغيل YTM Player مع Windows (في منطقة الإعلام)
+ja.Autostart=Windows の起動時に YTM Player を開始する (通知領域)
+ko.Autostart=Windows 시작 시 YTM Player 실행 (알림 영역)
+pt.Autostart=Iniciar o YTM Player com o Windows (na área de notificação)
+ru.Autostart=Запускать YTM Player вместе с Windows (в области уведомлений)
+tr.Autostart=YTM Player'ı Windows ile başlat (bildirim alanında)
 
 [Tasks]
 Name: "autostart"; Description: "{cm:Autostart}"; Check: FirstInstall

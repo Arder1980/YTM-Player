@@ -24,7 +24,7 @@ YouTube Music for Windows: the full site in its own window, an icon in the notif
 
 - **Sleep timer**: after 15 to 90 minutes, or at the end of the song.
 
-Languages: English, Polish, German, French, Spanish and Italian, chosen from the language of Windows. Corrections and new languages are welcome in [`src/YtmPlayer/Strings.cs`](src/YtmPlayer/Strings.cs).
+Languages: English, Polish, German, French, Spanish, Italian, Portuguese (Brazil), Russian, Turkish, Arabic, Hindi, Chinese (Simplified), Japanese and Korean, chosen from the language of Windows. The translations were made by Claude and, apart from Polish, have not been checked by native speakers, so corrections are very welcome: see [`src/YtmPlayer/Languages`](src/YtmPlayer/Languages) and [`Strings.cs`](src/YtmPlayer/Strings.cs).
 
 ## Install
 
@@ -65,6 +65,10 @@ YTM Player to YouTube Music w osobnym oknie z własną ciemną belką, ikoną w 
 - Do tego autostart, wyłącznik czasowy, przyciski pod miniaturą na pasku zadań, klawisze multimedialne i skróty z tabeli powyżej.
 
 Instalator jest w [Releases](https://github.com/Arder1980/YTM-Player/releases/latest) i nie wymaga uprawnień administratora. Pliki nie mają płatnego podpisu, więc SmartScreen może ostrzec: *Więcej informacji*, potem *Uruchom mimo to*. Logujesz się na stronie Google, program nie widzi hasła i niczego nie zbiera.
+
+## Say thanks
+
+YTM Player is free and stays free. If it is useful to you, a star on this page helps other people find it. Reports of what does not work and corrections to the translations are worth just as much: [open an issue](https://github.com/Arder1980/YTM-Player/issues).
 
 ## Authors
 
