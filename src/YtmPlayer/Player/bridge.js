@@ -100,7 +100,9 @@
     const css = new CSSStyleSheet();
     css.replaceSync(`
       html { scrollbar-width: none; --ytmusic-scrollbar-width: 0px !important; }
+      html, * { scrollbar-color: auto !important; } /* any other value switches the rules below off */
       *:not(html)::-webkit-scrollbar { width: 8px; height: 8px; background: transparent; }
+      ul#items::-webkit-scrollbar { display: none; } /* shelves have their own arrows */
       *:not(html)::-webkit-scrollbar-button { display: none; }
       *:not(html)::-webkit-scrollbar-track, *:not(html)::-webkit-scrollbar-corner { background: transparent; }
       *:not(html)::-webkit-scrollbar-thumb { background: #4d4d4d; border-radius: 4px; border: 2px solid transparent; background-clip: padding-box; }

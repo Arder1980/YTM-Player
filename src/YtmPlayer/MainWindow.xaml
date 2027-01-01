@@ -5,7 +5,8 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
     <Grid x:Name="Root" Background="#FF030303" RequestedTheme="Dark">
         <Grid.RowDefinitions>
-            <RowDefinition Height="40" />
+            <!-- 48 is the height of the system's own tall caption buttons. -->
+            <RowDefinition Height="48" />
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
 
