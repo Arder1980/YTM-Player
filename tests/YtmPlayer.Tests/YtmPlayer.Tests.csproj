@@ -7,8 +7,8 @@
   </PropertyGroup>
   <ItemGroup>
     <!-- The parts without Windows UI, compiled here directly. -->
-    <Compile Include="..\..\src\Tacet\Player\PlayerState.cs" Link="PlayerState.cs" />
-    <Compile Include="..\..\src\Tacet\Popup\Palette.cs" Link="Palette.cs" />
+    <Compile Include="..\..\src\YtmPlayer\Player\PlayerState.cs" Link="PlayerState.cs" />
+    <Compile Include="..\..\src\YtmPlayer\Popup\Palette.cs" Link="Palette.cs" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.*" />

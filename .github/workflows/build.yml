@@ -21,24 +21,24 @@ jobs:
         id: version
         shell: pwsh
         run: |
-          [xml]$p = Get-Content src/Tacet/Tacet.csproj
+          [xml]$p = Get-Content src/YtmPlayer/YtmPlayer.csproj
           $v = "$($p.Project.PropertyGroup.Version)".Trim()
           if ($env:GITHUB_REF_TYPE -eq 'tag' -and $env:GITHUB_REF_NAME -ne "v$v") { throw "Tag $env:GITHUB_REF_NAME does not match version $v" }
           "v=$v" >> $env:GITHUB_OUTPUT
-      - run: dotnet test tests/Tacet.Tests -c Release
-      - run: dotnet publish src/Tacet/Tacet.csproj -c Release -o artifacts/app
+      - run: dotnet test tests/YtmPlayer.Tests -c Release
+      - run: dotnet publish src/YtmPlayer/YtmPlayer.csproj -c Release -o artifacts/app
       - name: Installer
         shell: pwsh
         run: |
           choco install innosetup --no-progress -y
-          & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" /Qp "/DVersion=${{ steps.version.outputs.v }}" build\Tacet.iss
+          & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" /Qp "/DVersion=${{ steps.version.outputs.v }}" build\YtmPlayer.iss
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
-          Compress-Archive artifacts/app/* "artifacts/Tacet-${{ steps.version.outputs.v }}-portable.zip"
+          Compress-Archive artifacts/app/* "artifacts/YTM-Player-${{ steps.version.outputs.v }}-portable.zip"
           Get-ChildItem artifacts -File | Get-FileHash | ForEach-Object { "$($_.Hash.ToLower())  $(Split-Path $_.Path -Leaf)" } | Set-Content SHA256SUMS.txt
           Move-Item SHA256SUMS.txt artifacts
       - uses: actions/upload-artifact@v4
         with:
-          name: Tacet
+          name: YTM-Player
           path: |
             artifacts/*.exe
             artifacts/*.zip
@@ -53,7 +53,7 @@ jobs:
     steps:
       - uses: actions/download-artifact@v4
         with:
-          name: Tacet
-      - run: gh release create "$GITHUB_REF_NAME" *.exe *.zip SHA256SUMS.txt --repo "$GITHUB_REPOSITORY" --title "Tacet ${GITHUB_REF_NAME#v}" --generate-notes
+          name: YTM-Player
+      - run: gh release create "$GITHUB_REF_NAME" *.exe *.zip SHA256SUMS.txt --repo "$GITHUB_REPOSITORY" --title "YTM Player ${GITHUB_REF_NAME#v}" --generate-notes
         env:
           GH_TOKEN: ${{ github.token }}

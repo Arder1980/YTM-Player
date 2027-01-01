@@ -6,11 +6,11 @@ using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Media;
-using Tacet.Player;
+using YtmPlayer.Player;
 using Windows.Graphics;
 using Windows.UI;
 
-namespace Tacet.Popup;
+namespace YtmPlayer.Popup;
 
 /// <summary>
 /// The mini player above the taskbar. It never takes the keyboard focus. Unpinned it slides away after a few
@@ -35,7 +35,7 @@ public sealed partial class PopupWindow : Window
     {
         _settings = settings;
         InitializeComponent();
-        Title = "Tacet";
+        Title = "YTM Player";
         _hwnd = WinRT.Interop.WindowNative.GetWindowHandle(this);
 
         var p = OverlappedPresenter.Create();

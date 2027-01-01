@@ -1,6 +1,6 @@
 using System.Runtime.InteropServices;
 
-namespace Tacet.Shell;
+namespace YtmPlayer.Shell;
 
 /// <summary>Previous / play / next under the taskbar thumbnail of the main window.</summary>
 internal sealed class TaskbarButtons(nint hwnd)

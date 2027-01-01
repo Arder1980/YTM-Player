@@ -1,4 +1,4 @@
-namespace Tacet.Popup;
+namespace YtmPlayer.Popup;
 
 /// <summary>Picks a background colour from a cover: its most vivid tone, darkened so that white text stays readable.</summary>
 public static class Palette

@@ -1,4 +1,4 @@
-namespace Tacet.Shell;
+namespace YtmPlayer.Shell;
 
 /// <summary>The notification-area icon. Messages arrive through the main window's subclass.</summary>
 internal sealed class TrayIcon : IDisposable
@@ -8,12 +8,12 @@ internal sealed class TrayIcon : IDisposable
 
     private readonly nint _hwnd;
     private nint _icon;
-    private string _tip = "Tacet";
+    private string _tip = "YTM Player";
 
     public TrayIcon(nint hwnd)
     {
         _hwnd = hwnd;
-        _icon = Native.LoadIcon("Tacet.ico", Native.GetDpiForWindow(hwnd));
+        _icon = Native.LoadIcon("App.ico", Native.GetDpiForWindow(hwnd));
         Restore();
     }
 

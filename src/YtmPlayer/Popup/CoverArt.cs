@@ -4,7 +4,7 @@ using Windows.Graphics.Imaging;
 using Windows.Storage.Streams;
 using Windows.UI;
 
-namespace Tacet.Popup;
+namespace YtmPlayer.Popup;
 
 /// <summary>An album cover and the dark background colour that goes with it.</summary>
 internal sealed record CoverArt(BitmapImage Image, Color Tint)

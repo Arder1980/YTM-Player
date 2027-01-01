@@ -1,7 +1,7 @@
 # Draws every icon of the app from scratch (run with Windows PowerShell or pwsh on Windows).
-# The mark is a whole rest: the sign that tells a musician to stay silent.
+# The mark is a song in progress: a seek bar bent into a ring around the play sign.
 Add-Type -AssemblyName System.Drawing
-$out = Join-Path $PSScriptRoot '..\src\Tacet\Assets'
+$out = Join-Path $PSScriptRoot '..\src\YtmPlayer\Assets'
 New-Item -ItemType Directory -Force $out | Out-Null
 
 function New-Canvas([int]$s) {
@@ -10,25 +10,27 @@ function New-Canvas([int]$s) {
     $g.SmoothingMode = 'AntiAlias'; $g.PixelOffsetMode = 'HighQuality'
     return $b, $g
 }
-function New-Round([single]$x, [single]$y, [single]$w, [single]$h, [single]$r) {
-    $p = New-Object System.Drawing.Drawing2D.GraphicsPath
-    $d = [Math]::Max(0.5, 2 * $r)
-    $p.AddArc($x, $y, $d, $d, 180, 90); $p.AddArc($x + $w - $d, $y, $d, $d, 270, 90)
-    $p.AddArc($x + $w - $d, $y + $h - $d, $d, $d, 0, 90); $p.AddArc($x, $y + $h - $d, $d, $d, 90, 90)
-    $p.CloseFigure(); return $p
-}
 function Draw-App([int]$s) {
     $b, $g = New-Canvas $s
-    $bg = New-Round 0 0 $s $s ($s * 0.24)
-    $r = New-Object System.Drawing.RectangleF 0, 0, $s, $s
-    $c1 = [System.Drawing.Color]::FromArgb(255, 255, 84, 92); $c2 = [System.Drawing.Color]::FromArgb(255, 190, 16, 62)
-    $br = New-Object System.Drawing.Drawing2D.LinearGradientBrush $r, $c1, $c2, 60
-    $g.FillPath($br, $bg)
+    $g.ScaleTransform($s / 256, $s / 256)
+    $small = $s -le 24 # fewer and bolder parts
+    $width, $radius = if ($small) { 30, 90 } else { 19, 95 }
+    $c1 = [System.Drawing.Color]::FromArgb(255, 44, 44, 44); $c2 = [System.Drawing.Color]::FromArgb(255, 13, 13, 13)
+    $r = New-Object System.Drawing.RectangleF 0, 0, 256, 256
+    $g.FillEllipse((New-Object System.Drawing.Drawing2D.LinearGradientBrush $r, $c1, $c2, 90), 4, 4, 248, 248)
+    $rest = New-Object System.Drawing.Pen ([System.Drawing.Color]::FromArgb(255, 90, 90, 90)), $width
+    $done = New-Object System.Drawing.Pen ([System.Drawing.Color]::FromArgb(255, 255, 0, 51)), $width
+    $done.StartCap = $done.EndCap = 'Round'
+    $d = 2 * $radius
+    $g.DrawArc($rest, 128 - $radius, 128 - $radius, $d, $d, 180, 90)
+    $g.DrawArc($done, 128 - $radius, 128 - $radius, $d, $d, 270, 270)
     $w = [System.Drawing.Brushes]::White
-    $lineH = [Math]::Max(1, [Math]::Round($s * 0.085)); $top = [Math]::Round($s * 0.33)
-    $x0 = [Math]::Round($s * 0.16); $x1 = [Math]::Round($s * 0.28)
-    $g.FillPath($w, (New-Round $x0 $top ($s - 2 * $x0) $lineH ($lineH / 2)))
-    $g.FillPath($w, (New-Round $x1 $top ($s - 2 * $x1) ([Math]::Round($s * 0.34)) ($s * 0.045)))
+    if (-not $small) { $g.FillEllipse($w, 128 - $radius - 18, 110, 36, 36) }
+    $x0, $x1, $h = if ($small) { 100, 176, 46 } else { 106, 170, 40 }
+    $tri = [System.Drawing.PointF[]]@((New-Object System.Drawing.PointF $x0, (128 - $h)), (New-Object System.Drawing.PointF $x1, 128), (New-Object System.Drawing.PointF $x0, (128 + $h)))
+    $pen = New-Object System.Drawing.Pen ([System.Drawing.Color]::White), 12
+    $pen.LineJoin = 'Round'
+    $g.FillPolygon($w, $tri); $g.DrawPolygon($pen, $tri)
     $g.Dispose(); return $b
 }
 function Draw-Glyph([int]$s, [string]$kind) {
@@ -57,6 +59,6 @@ function Save-Ico([string]$file, $bitmaps) {
     foreach ($p in $pngs) { $w.Write([byte[]]$p) }
     $w.Dispose()
 }
-Save-Ico (Join-Path $out 'Tacet.ico') @(16, 20, 24, 32, 40, 48, 64, 128, 256 | ForEach-Object { Draw-App $_ })
-(Draw-App 256).Save((Join-Path $out 'Tacet.png'), [System.Drawing.Imaging.ImageFormat]::Png)
+Save-Ico (Join-Path $out 'App.ico') @(16, 20, 24, 32, 40, 48, 64, 128, 256 | ForEach-Object { Draw-App $_ })
+(Draw-App 256).Save((Join-Path $out 'App.png'), [System.Drawing.Imaging.ImageFormat]::Png)
 foreach ($k in 'play', 'pause', 'next', 'prev') { Save-Ico (Join-Path $out "$k.ico") @(16, 20, 24, 32 | ForEach-Object { Draw-Glyph $_ $k }) }

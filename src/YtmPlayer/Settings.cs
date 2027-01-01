@@ -1,9 +1,9 @@
 using System.Text.Json;
 using Microsoft.Win32;
 
-namespace Tacet;
+namespace YtmPlayer;
 
-/// <summary>User settings, kept as JSON in %LocalAppData%\Tacet (or in TACET_DATA, for tests).</summary>
+/// <summary>User settings, kept as JSON in %LocalAppData%\YTM Player (or in YTMPLAYER_DATA, for tests).</summary>
 public sealed class Settings
 {
     public bool PopupOnPlay { get; set; } = true;
@@ -20,9 +20,9 @@ public sealed class Settings
     public bool Maximized { get; set; }
 
     public static string Folder { get; } =
-        Environment.GetEnvironmentVariable("TACET_DATA") is { Length: > 0 } custom
+        Environment.GetEnvironmentVariable("YTMPLAYER_DATA") is { Length: > 0 } custom
             ? Path.GetFullPath(custom)
-            : Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Tacet");
+            : Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "YTM Player");
 
     private static string FilePath => Path.Combine(Folder, "settings.json");
     private static readonly JsonSerializerOptions Json = new() { WriteIndented = true };
@@ -62,13 +62,13 @@ public static class Autostart
         get
         {
             using var k = Registry.CurrentUser.OpenSubKey(Key);
-            return string.Equals(k?.GetValue("Tacet") as string, Command, StringComparison.OrdinalIgnoreCase);
+            return string.Equals(k?.GetValue("YTM Player") as string, Command, StringComparison.OrdinalIgnoreCase);
         }
         set
         {
             using var k = Registry.CurrentUser.CreateSubKey(Key);
-            if (value) k.SetValue("Tacet", Command);
-            else k.DeleteValue("Tacet", throwOnMissingValue: false);
+            if (value) k.SetValue("YTM Player", Command);
+            else k.DeleteValue("YTM Player", throwOnMissingValue: false);
         }
     }
 }
@@ -84,7 +84,7 @@ public static class Log
             lock (Gate)
             {
                 Directory.CreateDirectory(Settings.Folder);
-                var file = Path.Combine(Settings.Folder, "tacet.log");
+                var file = Path.Combine(Settings.Folder, "ytm-player.log");
                 if (File.Exists(file) && new FileInfo(file).Length > 512 * 1024) File.Delete(file);
                 File.AppendAllText(file, $"{DateTime.Now:yyyy-MM-dd HH:mm:ss} {what}{Environment.NewLine}");
             }

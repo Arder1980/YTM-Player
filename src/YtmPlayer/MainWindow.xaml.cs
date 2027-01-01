@@ -8,11 +8,11 @@ using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Controls.Primitives;
 using Microsoft.UI.Xaml.Media.Imaging;
 using Microsoft.Web.WebView2.Core;
-using Tacet.Player;
+using YtmPlayer.Player;
 using Windows.Graphics;
 using Windows.UI;
 
-namespace Tacet;
+namespace YtmPlayer;
 
 /// <summary>YouTube Music under our own title bar. Closing only hides it; the music goes on.</summary>
 public sealed partial class MainWindow : Window
@@ -28,7 +28,7 @@ public sealed partial class MainWindow : Window
     {
         _settings = settings;
         InitializeComponent();
-        Title = "Tacet";
+        Title = "YTM Player";
         Handle = WinRT.Interop.WindowNative.GetWindowHandle(this);
 
         ExtendsContentIntoTitleBar = true;
@@ -41,8 +41,8 @@ public sealed partial class MainWindow : Window
         bar.ButtonInactiveForegroundColor = Color.FromArgb(255, 120, 120, 120);
         bar.ButtonHoverBackgroundColor = Color.FromArgb(26, 255, 255, 255);
         bar.ButtonPressedBackgroundColor = Color.FromArgb(51, 255, 255, 255);
-        AppWindow.SetIcon(Path.Combine(AppContext.BaseDirectory, "Assets", "Tacet.ico"));
-        Mark.Source = new BitmapImage(new Uri(Path.Combine(AppContext.BaseDirectory, "Assets", "Tacet.png"))) { DecodePixelWidth = 48 };
+        AppWindow.SetIcon(Path.Combine(AppContext.BaseDirectory, "Assets", "App.ico"));
+        Mark.Source = new BitmapImage(new Uri(Path.Combine(AppContext.BaseDirectory, "Assets", "App.png"))) { DecodePixelWidth = 48 };
 
         ToolTipService.SetToolTip(BackButton, S.Back);
         ToolTipService.SetToolTip(ReloadButton, S.Reload);
@@ -217,7 +217,7 @@ public sealed partial class MainWindow : Window
 
     private void Publish(PlayerState s)
     {
-        Title = s.HasTrack ? s.Title + (s.Artist.Length > 0 ? " • " + s.Artist : "") : "Tacet";
+        Title = s.HasTrack ? s.Title + (s.Artist.Length > 0 ? " • " + s.Artist : "") : "YTM Player";
         Caption.Text = Title;
         StateChanged?.Invoke(s);
     }
@@ -226,7 +226,7 @@ public sealed partial class MainWindow : Window
     {
         if (_web?.CoreWebView2 is not { } core) return;
         var arg = value?.ToString("R", CultureInfo.InvariantCulture) ?? "undefined";
-        try { await core.ExecuteScriptAsync($"window.__tacet?.cmd({JsonSerializer.Serialize(command)}, {arg})"); }
+        try { await core.ExecuteScriptAsync($"window.__ytmPlayer?.cmd({JsonSerializer.Serialize(command)}, {arg})"); }
         catch (Exception e) { Log.Write(e); }
     }
 
@@ -301,8 +301,8 @@ public sealed partial class MainWindow : Window
         panel.Children.Add(Line(S.AuthorIdea));
         panel.Children.Add(Line(S.AuthorCode));
         panel.Children.Add(small);
-        panel.Children.Add(new HyperlinkButton { Content = S.Project, NavigateUri = new("https://github.com/Arder1980/Tacet"), Padding = new(0), Margin = new(0, 10, 0, 0) });
-        var dialog = new ContentDialog { XamlRoot = Root.XamlRoot, RequestedTheme = ElementTheme.Dark, Title = "Tacet", Content = panel, CloseButtonText = S.Close };
+        panel.Children.Add(new HyperlinkButton { Content = S.Project, NavigateUri = new("https://github.com/Arder1980/YTM-Player"), Padding = new(0), Margin = new(0, 10, 0, 0) });
+        var dialog = new ContentDialog { XamlRoot = Root.XamlRoot, RequestedTheme = ElementTheme.Dark, Title = "YTM Player", Content = panel, CloseButtonText = S.Close };
         try { await dialog.ShowAsync(); }
         catch (System.Runtime.InteropServices.COMException e) { Log.Write(e); } // one is already open
     }

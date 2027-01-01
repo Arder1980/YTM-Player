@@ -1,6 +1,6 @@
 using System.Runtime.InteropServices;
 
-namespace Tacet;
+namespace YtmPlayer;
 
 /// <summary>The few Win32 calls that WinUI has no counterpart for.</summary>
 internal static partial class Native

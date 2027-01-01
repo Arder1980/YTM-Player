@@ -2,7 +2,7 @@
 // It only reads the player and presses its buttons. Nothing is sent anywhere but to the app itself.
 (() => {
   'use strict';
-  if (window.top !== window || location.hostname !== 'music.youtube.com' || window.__tacet) return;
+  if (window.top !== window || location.hostname !== 'music.youtube.com' || window.__ytmPlayer) return;
 
   const $ = (s) => document.querySelector(s);
   const video = () => $('#movie_player video') || $('video');
@@ -90,7 +90,7 @@
     },
   };
 
-  window.__tacet = Object.freeze({
+  window.__ytmPlayer = Object.freeze({
     cmd(name, arg) { if (Object.hasOwn(commands, name)) { commands[name](arg); setTimeout(report, 60); } },
   });
 
@@ -105,13 +105,13 @@
       *:not(html)::-webkit-scrollbar-track, *:not(html)::-webkit-scrollbar-corner { background: transparent; }
       *:not(html)::-webkit-scrollbar-thumb { background: #4d4d4d; border-radius: 4px; border: 2px solid transparent; background-clip: padding-box; }
       *:not(html)::-webkit-scrollbar-thumb:hover { background-color: #8a8a8a; }
-      #tacet-scroll { position: fixed; right: 0; width: 12px; z-index: 2000; }
-      #tacet-scroll > div { position: absolute; right: 3px; width: 6px; min-height: 32px; border-radius: 3px; background: #5a5a5a; }
-      #tacet-scroll:hover > div, #tacet-scroll.held > div { right: 2px; width: 8px; border-radius: 4px; background: #9a9a9a; }`);
+      #ytmp-scroll { position: fixed; right: 0; width: 12px; z-index: 2000; }
+      #ytmp-scroll > div { position: absolute; right: 3px; width: 6px; min-height: 32px; border-radius: 3px; background: #5a5a5a; }
+      #ytmp-scroll:hover > div, #ytmp-scroll.held > div { right: 2px; width: 8px; border-radius: 4px; background: #9a9a9a; }`);
     document.adoptedStyleSheets = [...document.adoptedStyleSheets, css];
 
     const track = document.createElement('div'), thumb = document.createElement('div');
-    track.id = 'tacet-scroll';
+    track.id = 'ytmp-scroll';
     track.append(thumb);
     document.body.append(track);
     const page = document.documentElement;
@@ -158,7 +158,7 @@
     setInterval(draw, 400); // the page grows and the player bar slides in without any event
     draw();
   }
-  const start = () => { try { scrollBars(); } catch (e) { console.warn('Tacet: scroll bars', e); } };
+  const start = () => { try { scrollBars(); } catch (e) { console.warn('YTM Player: scroll bars', e); } };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 
   // Media events do not bubble, but they can be captured.

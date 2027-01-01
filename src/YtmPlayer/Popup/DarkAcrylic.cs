@@ -4,7 +4,7 @@ using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Media;
 using Windows.UI;
 
-namespace Tacet.Popup;
+namespace YtmPlayer.Popup;
 
 /// <summary>
 /// Dark acrylic that stays on. The built-in one turns solid in an inactive window, and the mini player is never active.

@@ -1,6 +1,6 @@
 using System.Globalization;
 
-namespace Tacet;
+namespace YtmPlayer;
 
 /// <summary>Interface texts: Polish on a Polish Windows, English everywhere else.</summary>
 internal static class S
@@ -8,7 +8,7 @@ internal static class S
     private static readonly bool Pl = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "pl";
     private static string T(string en, string pl) => Pl ? pl : en;
 
-    public static string Open => T("Open Tacet", "Otwórz Tacet");
+    public static string Open => T("Open YTM Player", "Otwórz YTM Player");
     public static string ShowPopup => T("Show mini player", "Pokaż miniodtwarzacz");
     public static string Play => T("Play", "Odtwarzaj");
     public static string Pause => T("Pause", "Wstrzymaj");
@@ -33,9 +33,9 @@ internal static class S
     public static string Seconds(int n) => T($"{n} seconds", $"{n} s");
     public static string Minutes(int n) => T($"{n} minutes", $"{n} min");
     public static string Project => T("Project page on GitHub", "Strona projektu na GitHubie");
-    public static string About => T("About Tacet", "O programie Tacet");
+    public static string About => T("About YTM Player", "O programie YTM Player");
     public static string Authors => T("Authors", "Autorzy");
-    public static string AuthorIdea => T("Arder1980: idea, direction and testing", "Arder1980: pomysł, kierunek i testy");
+    public static string AuthorIdea => T("Adam Lemanowicz: idea, direction and testing", "Adam Lemanowicz: pomysł, kierunek i testy");
     public static string AuthorCode => T("Claude (Anthropic): design and code", "Claude (Anthropic): projekt i kod");
     public static string AboutSmall => T(
         "MIT licence. Thumb icon: Material Icons by Google, Apache 2.0.\nAn independent project, not affiliated with Google or YouTube.",
@@ -46,12 +46,12 @@ internal static class S
     public static string Close => T("Close", "Zamknij");
     public static string Ad => T("Advertisement", "Reklama");
     public static string Nothing => T("Nothing is playing", "Nic nie gra");
-    public static string HintTitle => T("Tacet is still here", "Tacet działa dalej");
+    public static string HintTitle => T("YTM Player is still here", "YTM Player działa dalej");
     public static string Hint => T("The music keeps playing. Quit from the icon's menu.", "Muzyka gra dalej. Zakończysz z menu tej ikony.");
     public static string Offline => T("YouTube Music did not load", "Nie udało się wczytać YouTube Music");
     public static string OfflineHelp => T("Check your internet connection and try again.", "Sprawdź połączenie z internetem i spróbuj ponownie.");
     public static string Retry => T("Try again", "Spróbuj ponownie");
     public static string NoWebView => T(
-        "Tacet needs the Microsoft Edge WebView2 Runtime. Install it from microsoft.com and start Tacet again.",
-        "Tacet wymaga składnika Microsoft Edge WebView2 Runtime. Zainstaluj go ze strony microsoft.com i uruchom Tacet ponownie.");
+        "YTM Player needs the Microsoft Edge WebView2 Runtime. Install it from microsoft.com and start YTM Player again.",
+        "YTM Player wymaga składnika Microsoft Edge WebView2 Runtime. Zainstaluj go ze strony microsoft.com i uruchom YTM Player ponownie.");
 }

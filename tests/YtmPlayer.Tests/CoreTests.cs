@@ -1,8 +1,8 @@
-using Tacet.Player;
-using Tacet.Popup;
+using YtmPlayer.Player;
+using YtmPlayer.Popup;
 using Xunit;
 
-namespace Tacet.Tests;
+namespace YtmPlayer.Tests;
 
 public class CoreTests
 {

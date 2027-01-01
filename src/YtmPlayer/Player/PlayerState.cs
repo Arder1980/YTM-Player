@@ -1,6 +1,6 @@
 using System.Text.Json;
 
-namespace Tacet.Player;
+namespace YtmPlayer.Player;
 
 /// <summary>What the page says is playing right now.</summary>
 public sealed record PlayerState

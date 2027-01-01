@@ -6,7 +6,7 @@ using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Media;
 using Windows.UI;
 
-namespace Tacet.Popup;
+namespace YtmPlayer.Popup;
 
 /// <summary>A thin line in the YouTube Music manner: it thickens and grows a handle under the pointer.</summary>
 public sealed partial class SeekBar : Grid

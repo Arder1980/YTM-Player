@@ -1,10 +1,10 @@
 using Microsoft.UI.Dispatching;
 using Microsoft.UI.Xaml;
-using Tacet.Player;
-using Tacet.Popup;
-using Tacet.Shell;
+using YtmPlayer.Player;
+using YtmPlayer.Popup;
+using YtmPlayer.Shell;
 
-namespace Tacet;
+namespace YtmPlayer;
 
 /// <summary>Ties the parts together: the page, the mini player, the tray icon and the shortcuts.</summary>
 public partial class App : Application
@@ -86,7 +86,7 @@ public partial class App : Application
 
         _popup.Update(s);
         _taskbar.Update(s.Playing, s.HasTrack);
-        _tray.SetTip(s.HasTrack ? (s.Artist.Length > 0 ? $"{s.Title}\n{s.Artist}" : s.Title) : "Tacet");
+        _tray.SetTip(s.HasTrack ? (s.Artist.Length > 0 ? $"{s.Title}\n{s.Artist}" : s.Title) : "YTM Player");
         if (Settings.PopupOnPlay && s.StartedSince(old) && !Native.FullScreenAppRunning()) _popup.Reveal();
     }
 

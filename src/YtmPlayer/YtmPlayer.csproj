@@ -3,15 +3,15 @@
     <OutputType>WinExe</OutputType>
     <TargetFramework>net10.0-windows10.0.26100.0</TargetFramework>
     <TargetPlatformMinVersion>10.0.19041.0</TargetPlatformMinVersion>
-    <RootNamespace>Tacet</RootNamespace>
-    <AssemblyName>Tacet</AssemblyName>
+    <RootNamespace>YtmPlayer</RootNamespace>
+    <AssemblyName>YtmPlayer</AssemblyName>
     <ApplicationManifest>app.manifest</ApplicationManifest>
-    <ApplicationIcon>Assets\Tacet.ico</ApplicationIcon>
+    <ApplicationIcon>Assets\App.ico</ApplicationIcon>
     <Platforms>x64</Platforms>
     <Platform>x64</Platform>
     <RuntimeIdentifier>win-x64</RuntimeIdentifier>
     <UseWinUI>true</UseWinUI>
-    <!-- Needed also without MSIX: otherwise publish leaves out the compiled XAML (Tacet.pri). -->
+    <!-- Needed also without MSIX: otherwise publish leaves out the compiled XAML (YtmPlayer.pri). -->
     <EnableMsixTooling>true</EnableMsixTooling>
     <WindowsPackageType>None</WindowsPackageType>
     <SelfContained>true</SelfContained>
@@ -23,9 +23,11 @@
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <SatelliteResourceLanguages>en;pl</SatelliteResourceLanguages>
     <Version>1.1.0</Version>
-    <Product>Tacet</Product>
-    <Description>Tacet: a quiet desktop window for YouTube Music</Description>
-    <Company>Arder1980</Company>
+    <Product>YTM Player</Product>
+    <AssemblyTitle>YTM Player</AssemblyTitle>
+    <Copyright>Copyright (c) 2027 Adam Lemanowicz</Copyright>
+    <Description>YTM Player</Description>
+    <Company>Adam Lemanowicz</Company>
   </PropertyGroup>
 
   <ItemGroup>
