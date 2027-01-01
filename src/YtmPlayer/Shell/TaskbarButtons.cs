@@ -38,8 +38,7 @@ internal sealed class TaskbarButtons(nint hwnd)
     }
 
     /// <summary>
-    /// The song as a line along the taskbar button. Windows draws the icon of a pinned app from its shortcut, so the
-    /// moving ring is not seen there. Red is meant for errors, but it is also the colour of this app; paused is yellow.
+    /// The song as a line along the taskbar button, for when the moving ring is not seen there (see TaskbarPin). Red is meant for errors, but it is also the colour of this app; paused is yellow.
     /// </summary>
     public void Progress(Player.PlayerState s, bool enabled)
     {

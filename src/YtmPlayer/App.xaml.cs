@@ -97,7 +97,7 @@ public partial class App : Application
     public void UpdateIcon()
     {
         _progress.Update(State, Settings.IconProgress);
-        _taskbar.Progress(State, Settings.IconProgress);
+        _taskbar.Progress(State, Settings.IconProgress && TaskbarPin.IconIsFixed);
     }
 
     public void TogglePopup()
