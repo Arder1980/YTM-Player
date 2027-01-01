@@ -1,0 +1,50 @@
+using System.Globalization;
+
+namespace Tacet;
+
+/// <summary>Interface texts: Polish on a Polish Windows, English everywhere else.</summary>
+internal static class S
+{
+    private static readonly bool Pl = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "pl";
+    private static string T(string en, string pl) => Pl ? pl : en;
+
+    public static string Open => T("Open Tacet", "Otwórz Tacet");
+    public static string ShowPopup => T("Show mini player", "Pokaż miniodtwarzacz");
+    public static string Play => T("Play", "Odtwarzaj");
+    public static string Pause => T("Pause", "Wstrzymaj");
+    public static string Next => T("Next", "Następny");
+    public static string Previous => T("Previous", "Poprzedni");
+    public static string Like => T("Like", "Podoba mi się");
+    public static string Mute => T("Mute", "Wycisz");
+    public static string Quit => T("Quit", "Zakończ");
+    public static string Back => T("Back", "Wstecz");
+    public static string Reload => T("Reload", "Odśwież");
+    public static string Menu => T("Settings", "Ustawienia");
+    public static string Autostart => T("Start with Windows", "Uruchamiaj z systemem Windows");
+    public static string PopupOnPlay => T("Mini player when music starts", "Miniodtwarzacz przy starcie utworu");
+    public static string PopupTime => T("Mini player stays for", "Miniodtwarzacz znika po");
+    public static string Hotkeys => T("Keyboard shortcuts", "Skróty klawiszowe");
+    public static string HotkeysHelp => T(
+        "Ctrl+Alt+Home: play/pause\nCtrl+Alt+Page Up / Page Down: previous / next\nCtrl+Alt+Insert: mini player",
+        "Ctrl+Alt+Home: odtwarzaj/wstrzymaj\nCtrl+Alt+Page Up / Page Down: poprzedni / następny\nCtrl+Alt+Insert: miniodtwarzacz");
+    public static string Sleep => T("Sleep timer", "Wyłącznik czasowy");
+    public static string SleepOff => T("Off", "Wyłączony");
+    public static string SleepEnd => T("At the end of this song", "Po tym utworze");
+    public static string Seconds(int n) => T($"{n} seconds", $"{n} s");
+    public static string Minutes(int n) => T($"{n} minutes", $"{n} min");
+    public static string Project => T("Project page on GitHub", "Strona projektu na GitHubie");
+    public static string Version(string v) => T($"Version {v}", $"Wersja {v}");
+    public static string Pin => T("Keep on top", "Przypnij na wierzchu");
+    public static string Unpin => T("Unpin", "Odepnij");
+    public static string Close => T("Close", "Zamknij");
+    public static string Ad => T("Advertisement", "Reklama");
+    public static string Nothing => T("Nothing is playing", "Nic nie gra");
+    public static string HintTitle => T("Tacet is still here", "Tacet działa dalej");
+    public static string Hint => T("The music keeps playing. Quit from the icon's menu.", "Muzyka gra dalej. Zakończysz z menu tej ikony.");
+    public static string Offline => T("YouTube Music did not load", "Nie udało się wczytać YouTube Music");
+    public static string OfflineHelp => T("Check your internet connection and try again.", "Sprawdź połączenie z internetem i spróbuj ponownie.");
+    public static string Retry => T("Try again", "Spróbuj ponownie");
+    public static string NoWebView => T(
+        "Tacet needs the Microsoft Edge WebView2 Runtime. Install it from microsoft.com and start Tacet again.",
+        "Tacet wymaga składnika Microsoft Edge WebView2 Runtime. Zainstaluj go ze strony microsoft.com i uruchom Tacet ponownie.");
+}
