@@ -68,7 +68,7 @@ Instalator jest w [Releases](https://github.com/Arder1980/YTM-Player/releases/la
 
 ## Say thanks
 
-YTM Player is free and stays free. If it is useful to you, a star on this page helps other people find it. Reports of what does not work and corrections to the translations are worth just as much: [open an issue](https://github.com/Arder1980/YTM-Player/issues).
+YTM Player is free and stays free. If it is useful to you, you can [buy me a coffee on Ko-fi](https://ko-fi.com/arder1980). A star on this page helps too: other people find it more easily. Reports of what does not work and corrections to the translations are worth just as much: [open an issue](https://github.com/Arder1980/YTM-Player/issues).
 
 ## Authors
 
