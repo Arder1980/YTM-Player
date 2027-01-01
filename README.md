@@ -12,6 +12,7 @@ YouTube Music for Windows: the full site in its own window, an icon in the notif
 - **Mini player** in the bottom right corner when a song starts: cover, title, artist, album, a seek bar, previous / play / next, like, dislike and volume. Its background takes its colour from the cover. It does not pop up while a full-screen game or film is running.
 - **Pin it** and it stays on top of other windows. A pinned mini player can be dragged anywhere; a double click sends it back to the corner.
 - **Notification area icon**: one click for the mini player, two for the main window, right click for the menu.
+- **The icon is a progress bar**: the red ring around the play sign follows the song in the notification area, and the taskbar button gets a red line that does the same.
 - **Start with Windows**, straight to the notification area. The browser engine is not loaded until you open the window.
 - **Buttons under the taskbar thumbnail**, media keys, and optional shortcuts:
 
@@ -23,7 +24,7 @@ YouTube Music for Windows: the full site in its own window, an icon in the notif
 
 - **Sleep timer**: after 15 to 90 minutes, or at the end of the song.
 
-The interface is in Polish on a Polish Windows and in English elsewhere.
+Languages: English, Polish, German, French, Spanish and Italian, chosen from the language of Windows. Corrections and new languages are welcome in [`src/YtmPlayer/Strings.cs`](src/YtmPlayer/Strings.cs).
 
 ## Install
 
@@ -60,6 +61,7 @@ YTM Player to YouTube Music w osobnym oknie z własną ciemną belką, ikoną w 
 - Zamknięcie okna chowa je, a muzyka gra dalej.
 - Miniodtwarzacz pojawia się przy starcie utworu: okładka, tytuł, wykonawca, album, przewijany pasek postępu, sterowanie, oba kciuki i głośność. Pinezka zostawia go na wierzchu, przypięty można przeciągnąć w dowolne miejsce, a podwójne kliknięcie odsyła go do rogu.
 - Ikona w zasobniku: jedno kliknięcie pokazuje miniodtwarzacz, dwa otwierają okno, prawy przycisk rozwija menu.
+- Ikona jest zarazem paskiem postępu: czerwony pierścień w zasobniku pokazuje, ile utworu już minęło, a na pasku zadań robi to czerwona linia pod ikoną.
 - Do tego autostart, wyłącznik czasowy, przyciski pod miniaturą na pasku zadań, klawisze multimedialne i skróty z tabeli powyżej.
 
 Instalator jest w [Releases](https://github.com/Arder1980/YTM-Player/releases/latest) i nie wymaga uprawnień administratora. Pliki nie mają płatnego podpisu, więc SmartScreen może ostrzec: *Więcej informacji*, potem *Uruchom mimo to*. Logujesz się na stronie Google, program nie widzi hasła i niczego nie zbiera.

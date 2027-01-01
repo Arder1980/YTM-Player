@@ -37,6 +37,16 @@ internal sealed class TrayIcon : IDisposable
         if (!Native.Shell_NotifyIconW(Add, ref d)) Native.Shell_NotifyIconW(Modify, ref d);
     }
 
+    /// <summary>Shows another icon and takes ownership of it.</summary>
+    public void SetIcon(nint icon)
+    {
+        var old = _icon;
+        _icon = icon;
+        var d = Data(FlagIcon);
+        Native.Shell_NotifyIconW(Modify, ref d);
+        if (old != 0) Native.DestroyIcon(old);
+    }
+
     public void SetTip(string tip)
     {
         tip = tip.Length > 127 ? tip[..126] + "…" : tip;

@@ -5,7 +5,7 @@ namespace YtmPlayer;
 /// <summary>The few Win32 calls that WinUI has no counterpart for.</summary>
 internal static partial class Native
 {
-    public const int WM_MOUSEACTIVATE = 0x0021, WM_ENDSESSION = 0x0016, WM_COMMAND = 0x0111, WM_HOTKEY = 0x0312, WM_APP = 0x8000;
+    public const int WM_MOUSEACTIVATE = 0x0021, WM_ENDSESSION = 0x0016, WM_SETICON = 0x0080, WM_COMMAND = 0x0111, WM_HOTKEY = 0x0312, WM_APP = 0x8000;
     public const int WM_LBUTTONUP = 0x0202, WM_LBUTTONDBLCLK = 0x0203, WM_RBUTTONUP = 0x0205;
     public const int GWL_EXSTYLE = -20;
     public const long WS_EX_TOOLWINDOW = 0x80, WS_EX_LAYERED = 0x80000, WS_EX_NOACTIVATE = 0x08000000;
@@ -34,6 +34,7 @@ internal static partial class Native
 
     [DllImport("user32.dll", CharSet = CharSet.Unicode)]
     public static extern nint LoadImageW(nint instance, string name, uint type, int cx, int cy, uint flags);
+    [DllImport("user32.dll")] public static extern nint SendMessageW(nint hwnd, uint msg, nint w, nint l);
     [DllImport("user32.dll")] public static extern bool DestroyIcon(nint icon);
 
     [DllImport("user32.dll")] public static extern nint CreatePopupMenu();
@@ -74,9 +75,9 @@ internal static partial class Native
     }
 
     /// <summary>Loads an .ico from Assets at the small-icon size of the given DPI.</summary>
-    public static nint LoadIcon(string file, uint dpi)
+    public static nint LoadIcon(string file, uint dpi, int size = 0)
     {
-        var size = GetSystemMetricsForDpi(49 /* SM_CXSMICON */, dpi);
+        if (size == 0) size = GetSystemMetricsForDpi(49 /* SM_CXSMICON */, dpi);
         return LoadImageW(0, Path.Combine(AppContext.BaseDirectory, "Assets", file), 1, size, size, 0x10);
     }
 

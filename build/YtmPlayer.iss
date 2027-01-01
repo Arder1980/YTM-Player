@@ -28,10 +28,18 @@ CloseApplications=no
 [Languages]
 Name: "en"; MessagesFile: "compiler:Default.isl"
 Name: "pl"; MessagesFile: "compiler:Languages\Polish.isl"
+Name: "de"; MessagesFile: "compiler:Languages\German.isl"
+Name: "fr"; MessagesFile: "compiler:Languages\French.isl"
+Name: "es"; MessagesFile: "compiler:Languages\Spanish.isl"
+Name: "it"; MessagesFile: "compiler:Languages\Italian.isl"
 
 [CustomMessages]
 en.Autostart=Start YTM Player with Windows (in the notification area)
 pl.Autostart=Uruchamiaj YTM Player z systemem Windows (w zasobniku)
+de.Autostart=YTM Player mit Windows starten (im Infobereich)
+fr.Autostart=Lancer YTM Player avec Windows (dans la zone de notification)
+es.Autostart=Iniciar YTM Player con Windows (en el área de notificación)
+it.Autostart=Avvia YTM Player con Windows (nell'area di notifica)
 
 [Tasks]
 Name: "autostart"; Description: "{cm:Autostart}"; Check: FirstInstall

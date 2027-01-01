@@ -260,6 +260,7 @@ public sealed partial class MainWindow : Window
             time.Items.Add(Radio(S.Seconds(n), "time", _settings.PopupSeconds == n, () => _settings.PopupSeconds = n));
         menu.Items.Add(time);
 
+        menu.Items.Add(Toggle(S.IconProgress, _settings.IconProgress, on => { _settings.IconProgress = on; app.UpdateIcon(); }));
         var keys = Toggle(S.Hotkeys, _settings.Hotkeys, on => { _settings.Hotkeys = on; app.ApplyHotkeys(); });
         ToolTipService.SetToolTip(keys, S.HotkeysHelp);
         menu.Items.Add(keys);

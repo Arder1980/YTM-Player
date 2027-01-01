@@ -6,6 +6,9 @@ namespace YtmPlayer;
 /// <summary>User settings, kept as JSON in %LocalAppData%\YTM Player (or in YTMPLAYER_DATA, for tests).</summary>
 public sealed class Settings
 {
+    /// <summary>en, pl, de, fr, es or it; empty means the language of Windows.</summary>
+    public string Language { get; set; } = "";
+    public bool IconProgress { get; set; } = true;
     public bool PopupOnPlay { get; set; } = true;
     public int PopupSeconds { get; set; } = 6;
     public bool PopupPinned { get; set; }

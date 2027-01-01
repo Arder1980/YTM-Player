@@ -11,6 +11,7 @@ internal sealed class TaskbarButtons(nint hwnd)
     private readonly Dictionary<string, nint> _icons = [];
     private Native.ITaskbarList3? _list;
     private bool _added, _playing, _enabled;
+    private (int State, ulong Done) _bar;
 
     /// <summary>Called each time Windows creates the taskbar button (also after the window was hidden).</summary>
     public void Created()
@@ -21,6 +22,7 @@ internal sealed class TaskbarButtons(nint hwnd)
             var b = Buttons();
             var result = _list?.ThumbBarAddButtons(hwnd, (uint)b.Length, b) ?? -1;
             _added = result >= 0;
+            ShowBar();
             if (!_added) Log.Write($"Taskbar buttons: 0x{result:x8}");
         }
         catch (COMException e) { Log.Write(e); }
@@ -33,6 +35,32 @@ internal sealed class TaskbarButtons(nint hwnd)
         if (!_added) return;
         var b = Buttons();
         _list!.ThumbBarUpdateButtons(hwnd, (uint)b.Length, b);
+    }
+
+    /// <summary>
+    /// The song as a line along the taskbar button. Windows draws the icon of a pinned app from its shortcut, so the
+    /// moving ring is not seen there. Red is meant for errors, but it is also the colour of this app; paused is yellow.
+    /// </summary>
+    public void Progress(Player.PlayerState s, bool enabled)
+    {
+        const ulong steps = 200;
+        var bar = enabled && s is { HasTrack: true, Ad: false, Duration: > 0 }
+            ? (s.Playing ? 4 : 8, (ulong)Math.Round(Math.Clamp(s.Position / s.Duration, 0, 1) * steps))
+            : (0, 0ul);
+        if (bar == _bar) return;
+        _bar = bar;
+        ShowBar();
+    }
+
+    private void ShowBar()
+    {
+        if (_list is null) return;
+        try
+        {
+            if (_bar.State != 0) _list.SetProgressValue(hwnd, Math.Max(1, _bar.Done), 200);
+            _list.SetProgressState(hwnd, _bar.State);
+        }
+        catch (COMException) { } // no button while the window is hidden
     }
 
     private Native.ThumbButton[] Buttons() =>

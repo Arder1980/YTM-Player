@@ -15,6 +15,7 @@ public partial class App : Application
     private PopupWindow _popup = null!;
     private TrayIcon _tray = null!;
     private TaskbarButtons _taskbar = null!;
+    private ProgressIcon _progress = null!;
     private Native.SubclassProc _proc = null!; // kept alive for as long as Windows may call it
     private uint _taskbarCreated, _buttonCreated;
     private DispatcherQueueTimer _sleep = null!;
@@ -30,6 +31,7 @@ public partial class App : Application
     public App()
     {
         InitializeComponent();
+        S.Use(Settings.Language);
         UnhandledException += (_, e) => { Log.Write(e.Exception); e.Handled = _ready; }; // a failed start must end, not linger unseen
     }
 
@@ -47,6 +49,7 @@ public partial class App : Application
         _proc = OnMessage;
         Native.SetWindowSubclass(hwnd, _proc, 1, 0);
         _tray = new TrayIcon(hwnd);
+        _progress = new ProgressIcon(hwnd, _tray);
         ApplyHotkeys();
 
         _sleep = DispatcherQueue.GetForCurrentThread().CreateTimer();
@@ -86,8 +89,15 @@ public partial class App : Application
 
         _popup.Update(s);
         _taskbar.Update(s.Playing, s.HasTrack);
+        UpdateIcon();
         _tray.SetTip(s.HasTrack ? (s.Artist.Length > 0 ? $"{s.Title}\n{s.Artist}" : s.Title) : "YTM Player");
         if (Settings.PopupOnPlay && s.StartedSince(old) && !Native.FullScreenAppRunning()) _popup.Reveal();
+    }
+
+    public void UpdateIcon()
+    {
+        _progress.Update(State, Settings.IconProgress);
+        _taskbar.Progress(State, Settings.IconProgress);
     }
 
     public void TogglePopup()
