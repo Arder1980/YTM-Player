@@ -49,7 +49,7 @@ public partial class App : Application
         _proc = OnMessage;
         Native.SetWindowSubclass(hwnd, _proc, 1, 0);
         _tray = new TrayIcon(hwnd);
-        _progress = new ProgressIcon(hwnd, _tray);
+        _progress = new ProgressIcon(hwnd, _main.AppWindow, _tray);
         ApplyHotkeys();
 
         _sleep = DispatcherQueue.GetForCurrentThread().CreateTimer();

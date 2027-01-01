@@ -42,7 +42,9 @@ internal static class Program
         StartInTray = args.Contains("--tray");
         AppDomain.CurrentDomain.UnhandledException += (_, e) => Log.Write(e.ExceptionObject);
         TaskScheduler.UnobservedTaskException += (_, e) => Log.Write(e.Exception);
-        _ = Native.SetCurrentProcessExplicitAppUserModelID("Arder1980.YtmPlayer");
+        // Deliberately different from any shortcut: for an ID that it knows from a shortcut the taskbar shows
+        // the shortcut's icon, and the ring would stand still.
+        _ = Native.SetCurrentProcessExplicitAppUserModelID("Arder1980.YtmPlayer.Live");
         Native.UseDarkMenus();
 
         WinRT.ComWrappersSupport.InitializeComWrappers();

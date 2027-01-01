@@ -9,7 +9,7 @@ namespace YtmPlayer.Shell;
 /// The app's mark is a seek bar bent into a ring, so it can show the real thing: how far the song has got.
 /// Draws it for the notification area and for the taskbar button. Same shape as build/icons.ps1.
 /// </summary>
-internal sealed class ProgressIcon(nint hwnd, TrayIcon tray)
+internal sealed class ProgressIcon(nint hwnd, Microsoft.UI.Windowing.AppWindow window, TrayIcon tray)
 {
     private const int Steps = 72; // five degrees each: finer steps cannot be seen at icon size
     private nint _big, _small;
@@ -32,6 +32,7 @@ internal sealed class ProgressIcon(nint hwnd, TrayIcon tray)
         var (oldBig, oldSmall) = (_big, _small);
         _big = step < 0 ? Native.LoadIcon("App.ico", dpi, bigSize) : Draw(bigSize, step);
         _small = step < 0 ? Native.LoadIcon("App.ico", dpi) : Draw(smallSize, step);
+        window.SetTaskbarIcon(Microsoft.UI.Win32Interop.GetIconIdFromIcon(_big));
         Native.SendMessageW(hwnd, Native.WM_SETICON, 1, _big);
         Native.SendMessageW(hwnd, Native.WM_SETICON, 0, _small);
         if (oldBig != 0) Native.DestroyIcon(oldBig);
