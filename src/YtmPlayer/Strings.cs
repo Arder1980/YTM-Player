@@ -58,7 +58,8 @@ internal static class S
     public static string SleepEnd => T("At the end of this song", "Po tym utworze", "Nach diesem Titel", "À la fin de ce titre", "Al terminar esta canción", "Alla fine di questo brano");
     public static string Seconds(int n) => $"{n} s";
     public static string Minutes(int n) => $"{n} min";
-    public static string Thanks => T("Say thanks", "Podziękuj", "Danke sagen", "Dire merci", "Dar las gracias", "Di' grazie");
+    public static string Coffee => T("Buy me a coffee on Ko-fi", "Postaw mi kawę na Ko-fi", "Spendier mir einen Kaffee auf Ko-fi", "Offrez-moi un café sur Ko-fi", "Invítame a un café en Ko-fi", "Offrimi un caffè su Ko-fi");
+    public static string Report => T("Report a problem", "Zgłoś problem", "Problem melden", "Signaler un problème", "Informar de un problema", "Segnala un problema");
     public static string Project => T("Project page on GitHub", "Strona projektu na GitHubie", "Projektseite auf GitHub", "Page du projet sur GitHub", "Página del proyecto en GitHub", "Pagina del progetto su GitHub");
     public static string About => T("About YTM Player", "O programie YTM Player", "Über YTM Player", "À propos de YTM Player", "Acerca de YTM Player", "Informazioni su YTM Player");
     public static string Authors => T("Authors", "Autorzy", "Autoren", "Auteurs", "Autores", "Autori");

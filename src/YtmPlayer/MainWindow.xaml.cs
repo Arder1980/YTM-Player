@@ -302,12 +302,28 @@ public sealed partial class MainWindow : Window
         panel.Children.Add(Line(S.AuthorIdea));
         panel.Children.Add(Line(S.AuthorCode));
         panel.Children.Add(small);
-        panel.Children.Add(new HyperlinkButton { Content = S.Project, NavigateUri = new("https://github.com/Arder1980/YTM-Player"), Padding = new(0), Margin = new(0, 10, 0, 0) });
-        panel.Children.Add(new HyperlinkButton { Content = S.Thanks, NavigateUri = new("https://github.com/Arder1980/YTM-Player#say-thanks"), Padding = new(0), Margin = new(0, 6, 0, 0) });
+        const string page = "https://github.com/Arder1980/YTM-Player";
+        var coffee = LinkButton("\uEC32", S.Coffee, "https://ko-fi.com/arder1980");
+        coffee.Style = (Style)Application.Current.Resources["AccentButtonStyle"];
+        coffee.Margin = new(0, 14, 0, 0);
+        panel.Children.Add(coffee);
+        panel.Children.Add(LinkButton("\uE71B", S.Project, page));
+        panel.Children.Add(LinkButton("\uED15", S.Report, page + "/issues"));
         if (S.RightToLeft) panel.FlowDirection = FlowDirection.RightToLeft;
         var dialog = new ContentDialog { XamlRoot = Root.XamlRoot, RequestedTheme = ElementTheme.Dark, Title = "YTM Player", Content = panel, CloseButtonText = S.Close };
         try { await dialog.ShowAsync(); }
         catch (System.Runtime.InteropServices.COMException e) { Log.Write(e); } // one is already open
+    }
+
+    /// <summary>A wide button that opens a page in the browser.</summary>
+    private static Button LinkButton(string glyph, string text, string url)
+    {
+        var row = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 10 };
+        row.Children.Add(new FontIcon { Glyph = glyph, FontSize = 16 });
+        row.Children.Add(new TextBlock { Text = text });
+        var button = new Button { Content = row, HorizontalAlignment = HorizontalAlignment.Stretch, HorizontalContentAlignment = HorizontalAlignment.Left };
+        button.Click += async (_, _) => await Windows.System.Launcher.LaunchUriAsync(new(url));
+        return button;
     }
 
     private ToggleMenuFlyoutItem Toggle(string text, bool on, Action<bool> set)
