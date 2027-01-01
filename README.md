@@ -9,7 +9,7 @@ YouTube Music for Windows: the full site in its own window, an icon in the notif
 ## What it does
 
 - **The whole of YouTube Music** in a window with its own dark title bar. Closing the window hides it and the music keeps playing.
-- **Mini player** in the bottom right corner when a song starts: cover, title, artist, album, a seek bar, previous / play / next, like and volume. Its background takes its colour from the cover. It does not pop up while a full-screen game or film is running.
+- **Mini player** in the bottom right corner when a song starts: cover, title, artist, album, a seek bar, previous / play / next, like, dislike and volume. Its background takes its colour from the cover. It does not pop up while a full-screen game or film is running.
 - **Pin it** and it stays on top of other windows. A pinned mini player can be dragged anywhere; a double click sends it back to the corner.
 - **Notification area icon**: one click for the mini player, two for the main window, right click for the menu.
 - **Start with Windows**, straight to the notification area. The browser engine is not loaded until you open the window.
@@ -58,7 +58,7 @@ C#, WinUI 3 and WebView2. The icons are drawn by [`build/icons.ps1`](build/icons
 YTM Player to YouTube Music w osobnym oknie z własną ciemną belką, ikoną w zasobniku i miniodtwarzaczem nad paskiem zadań.
 
 - Zamknięcie okna chowa je, a muzyka gra dalej.
-- Miniodtwarzacz pojawia się przy starcie utworu: okładka, tytuł, wykonawca, album, przewijany pasek postępu, sterowanie, polubienie i głośność. Pinezka zostawia go na wierzchu, przypięty można przeciągnąć w dowolne miejsce, a podwójne kliknięcie odsyła go do rogu.
+- Miniodtwarzacz pojawia się przy starcie utworu: okładka, tytuł, wykonawca, album, przewijany pasek postępu, sterowanie, oba kciuki i głośność. Pinezka zostawia go na wierzchu, przypięty można przeciągnąć w dowolne miejsce, a podwójne kliknięcie odsyła go do rogu.
 - Ikona w zasobniku: jedno kliknięcie pokazuje miniodtwarzacz, dwa otwierają okno, prawy przycisk rozwija menu.
 - Do tego autostart, wyłącznik czasowy, przyciski pod miniaturą na pasku zadań, klawisze multimedialne i skróty z tabeli powyżej.
 

@@ -21,6 +21,7 @@ public sealed record PlayerState
     public bool HasTrack { get; init; }
 
     public bool Liked => Like == "LIKE";
+    public bool Disliked => Like == "DISLIKE";
 
     /// <summary>"Artist • Album", without an empty half.</summary>
     public string Subtitle => string.Join(" • ", new[] { Artist, Album }.Where(s => s.Length > 0));

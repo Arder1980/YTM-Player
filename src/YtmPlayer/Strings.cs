@@ -15,6 +15,7 @@ internal static class S
     public static string Next => T("Next", "Następny");
     public static string Previous => T("Previous", "Poprzedni");
     public static string Like => T("Like", "Podoba mi się");
+    public static string Dislike => T("Dislike", "Nie podoba mi się");
     public static string Mute => T("Mute", "Wycisz");
     public static string Quit => T("Quit", "Zakończ");
     public static string Back => T("Back", "Wstecz");

@@ -32,12 +32,14 @@
     }
   };
 
+  const pressed = (s) => bar()?.querySelector(s)?.getAttribute('aria-pressed') === 'true';
+
   function read() {
     const v = video(), p = api(), m = navigator.mediaSession?.metadata;
     const art = m?.artwork?.length ? m.artwork[m.artwork.length - 1].src : '';
     const title = m?.title || txt('.title');
     const like = bar()?.querySelector('ytmusic-like-button-renderer')?.getAttribute('like-status')
-      || (bar()?.querySelector('like-button-view-model button')?.getAttribute('aria-pressed') === 'true' ? 'LIKE' : '');
+      || (pressed('like-button-view-model button') ? 'LIKE' : pressed('dislike-button-view-model button') ? 'DISLIKE' : '');
     return {
       title,
       artist: m?.artist || '',
@@ -87,6 +89,12 @@
         press('ytmusic-like-button-renderer .like button') ||
         press('ytmusic-like-button-renderer .like') ||
         press('like-button-view-model button');
+    },
+    dislike() {
+      press('ytmusic-like-button-renderer #button-shape-dislike button') ||
+        press('ytmusic-like-button-renderer .dislike button') ||
+        press('ytmusic-like-button-renderer .dislike') ||
+        press('dislike-button-view-model button');
     },
   };
 

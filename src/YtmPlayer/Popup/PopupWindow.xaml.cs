@@ -59,6 +59,7 @@ public sealed partial class PopupWindow : Window
         ToolTipService.SetToolTip(PreviousButton, S.Previous);
         ToolTipService.SetToolTip(NextButton, S.Next);
         ToolTipService.SetToolTip(LikeButton, S.Like);
+        ToolTipService.SetToolTip(DislikeButton, S.Dislike);
         ToolTipService.SetToolTip(MuteButton, S.Mute);
         ToolTipService.SetToolTip(CloseButton, S.Close);
         ToolTipService.SetToolTip(Cover, S.Open);
@@ -92,13 +93,15 @@ public sealed partial class PopupWindow : Window
         ToolTipService.SetToolTip(PlayButton, s.Playing ? S.Pause : S.Play);
         LikeFilled.Visibility = s.Liked ? Visibility.Visible : Visibility.Collapsed;
         LikeOutline.Visibility = s.Liked ? Visibility.Collapsed : Visibility.Visible;
+        DislikeFilled.Visibility = s.Disliked ? Visibility.Visible : Visibility.Collapsed;
+        DislikeOutline.Visibility = s.Disliked ? Visibility.Collapsed : Visibility.Visible;
         MuteButton.Content = s.Muted || s.Volume == 0 ? "\uE74F" : "\uE767";
         VolumeBar.Value = s.Muted ? 0 : s.Volume / 100.0;
         ProgressLine.IsSeekable = s is { Ad: false, Duration: > 0 };
         ProgressLine.Value = s.Duration > 0 ? s.Position / s.Duration : 0;
         if (!ProgressLine.IsDragging) PositionText.Text = PlayerState.Time(s.Position);
         DurationText.Text = PlayerState.Time(s.Duration);
-        foreach (var b in new[] { PreviousButton, PlayButton, NextButton, LikeButton }) b.IsEnabled = s.HasTrack;
+        foreach (var b in new[] { PreviousButton, PlayButton, NextButton, LikeButton, DislikeButton }) b.IsEnabled = s.HasTrack;
         if (s.Art != _art) _ = LoadCoverAsync(s.Art);
     }
 
@@ -203,7 +206,8 @@ public sealed partial class PopupWindow : Window
 
     private void ShowPin()
     {
-        PinButton.Content = _settings.PopupPinned ? "\uE841" : "\uE718";
+        PinStuck.Visibility = _settings.PopupPinned ? Visibility.Visible : Visibility.Collapsed;
+        PinLoose.Visibility = _settings.PopupPinned ? Visibility.Collapsed : Visibility.Visible;
         ToolTipService.SetToolTip(PinButton, _settings.PopupPinned ? S.Unpin : S.Pin);
     }
 
@@ -262,5 +266,6 @@ public sealed partial class PopupWindow : Window
     private void OnPlay(object sender, RoutedEventArgs e) => App.Current.Send("toggle");
     private void OnNext(object sender, RoutedEventArgs e) => App.Current.Send("next");
     private void OnLike(object sender, RoutedEventArgs e) => App.Current.Send("like");
+    private void OnDislike(object sender, RoutedEventArgs e) => App.Current.Send("dislike");
     private void OnMute(object sender, RoutedEventArgs e) => App.Current.Send("mute");
 }

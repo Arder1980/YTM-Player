@@ -42,7 +42,24 @@
                 <TextBlock x:Name="SubtitleText" Margin="0,2,0,0" FontSize="12" Foreground="#B3FFFFFF" MaxLines="1" TextTrimming="CharacterEllipsis" />
             </StackPanel>
             <StackPanel Margin="0,-8,-8,0" HorizontalAlignment="Right" VerticalAlignment="Top" Orientation="Horizontal">
-                <Button x:Name="PinButton" Width="30" Height="30" Click="OnPin" Content="&#xE718;" FontSize="12" Style="{StaticResource IconButton}" />
+                <Button x:Name="PinButton" Width="30" Height="30" Click="OnPin" Style="{StaticResource IconButton}">
+                    <Viewbox Width="16" Height="16">
+                        <Grid Width="24" Height="24">
+                            <!-- Loose: a tilted, hollow drawing pin. -->
+                            <Grid x:Name="PinLoose" RenderTransformOrigin="0.5,0.5">
+                                <Grid.RenderTransform>
+                                    <RotateTransform Angle="40" />
+                                </Grid.RenderTransform>
+                                <Path Data="M7.5 2.5 H16.5 A1.25 1.25 0 0 1 16.5 5 H15.6 L16.3 9.8 C18 10.6 19 12 19 13.7 A0.8 0.8 0 0 1 18.2 14.5 H5.8 A0.8 0.8 0 0 1 5 13.7 C5 12 6 10.6 7.7 9.8 L8.4 5 H7.5 A1.25 1.25 0 0 1 7.5 2.5 Z M12 14.5 V21.5" Stroke="White" StrokeEndLineCap="Round" StrokeLineJoin="Round" StrokeThickness="1.7" />
+                            </Grid>
+                            <!-- Pinned: upright, solid and stuck in the board. -->
+                            <Grid x:Name="PinStuck" Visibility="Collapsed">
+                                <Path Data="M7.5 2.5 H16.5 A1.25 1.25 0 0 1 16.5 5 H15.6 L16.3 9.8 C18 10.6 19 12 19 13.7 A0.8 0.8 0 0 1 18.2 14.5 H5.8 A0.8 0.8 0 0 1 5 13.7 C5 12 6 10.6 7.7 9.8 L8.4 5 H7.5 A1.25 1.25 0 0 1 7.5 2.5 Z" Fill="White" />
+                                <Path Data="M12 14 V20.5 M4.5 21.5 H19.5" Stroke="White" StrokeEndLineCap="Round" StrokeStartLineCap="Round" StrokeThickness="1.9" />
+                            </Grid>
+                        </Grid>
+                    </Viewbox>
+                </Button>
                 <Button x:Name="CloseButton" Width="30" Height="30" Click="OnClose" Content="&#xE8BB;" FontSize="10" Style="{StaticResource IconButton}" />
             </StackPanel>
 
@@ -57,6 +74,18 @@
                             <Grid Width="24" Height="24">
                                 <Path x:Name="LikeOutline" Data="M9 21h9c.83 0 1.54-.5 1.84-1.22l3.02-7.05c.09-.23.14-.47.14-.73v-2c0-1.1-.9-2-2-2h-6.31l.95-4.57.03-.32c0-.41-.17-.79-.44-1.06L14.17 1 7.58 7.59C7.22 7.95 7 8.45 7 9v10c0 1.1.9 2 2 2zM9 9l4.34-4.34L12 10h9v2l-3 7H9V9zM1 9h4v12H1z" Fill="White" />
                                 <Path x:Name="LikeFilled" Data="M1 21h4V9H1v12zm22-11c0-1.1-.9-2-2-2h-6.31l.95-4.57.03-.32c0-.41-.17-.79-.44-1.06L14.17 1 7.59 7.59C7.22 7.95 7 8.45 7 9v10c0 1.1.9 2 2 2h9c.83 0 1.54-.5 1.84-1.22l3.02-7.05c.09-.23.14-.47.14-.73v-2z" Fill="White" Visibility="Collapsed" />
+                            </Grid>
+                        </Viewbox>
+                    </Button>
+                    <Button x:Name="DislikeButton" VerticalAlignment="Center" Click="OnDislike" Style="{StaticResource IconButton}">
+                        <Viewbox Width="17" Height="17">
+                            <!-- The same thumb, upside down. -->
+                            <Grid Width="24" Height="24" RenderTransformOrigin="0.5,0.5">
+                                <Grid.RenderTransform>
+                                    <RotateTransform Angle="180" />
+                                </Grid.RenderTransform>
+                                <Path x:Name="DislikeOutline" Data="M9 21h9c.83 0 1.54-.5 1.84-1.22l3.02-7.05c.09-.23.14-.47.14-.73v-2c0-1.1-.9-2-2-2h-6.31l.95-4.57.03-.32c0-.41-.17-.79-.44-1.06L14.17 1 7.58 7.59C7.22 7.95 7 8.45 7 9v10c0 1.1.9 2 2 2zM9 9l4.34-4.34L12 10h9v2l-3 7H9V9zM1 9h4v12H1z" Fill="White" />
+                                <Path x:Name="DislikeFilled" Data="M1 21h4V9H1v12zm22-11c0-1.1-.9-2-2-2h-6.31l.95-4.57.03-.32c0-.41-.17-.79-.44-1.06L14.17 1 7.59 7.59C7.22 7.95 7 8.45 7 9v10c0 1.1.9 2 2 2h9c.83 0 1.54-.5 1.84-1.22l3.02-7.05c.09-.23.14-.47.14-.73v-2z" Fill="White" Visibility="Collapsed" />
                             </Grid>
                         </Viewbox>
                     </Button>

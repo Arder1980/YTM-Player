@@ -32,7 +32,7 @@ public class CoreTests
         var s = PlayerState.Parse("""{"title":"Song","artist":"Band","album":"Album","art":"https://a/b.jpg","playing":true,"position":12.5,"duration":200,"volume":37,"muted":false,"like":"LIKE","ad":false,"hasTrack":true}""")!;
         Assert.Equal("Band • Album", s.Subtitle);
         Assert.Equal(37, s.Volume);
-        Assert.True(s.Liked && s.Playing && s.HasTrack);
+        Assert.True(s.Liked && !s.Disliked && s.Playing && s.HasTrack);
     }
 
     [Theory]
