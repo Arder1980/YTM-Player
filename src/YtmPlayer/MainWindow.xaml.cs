@@ -304,13 +304,14 @@ public sealed partial class MainWindow : Window
         panel.Children.Add(small);
         const string page = "https://github.com/Arder1980/YTM-Player";
         var coffee = LinkButton("\uEC32", S.Coffee, "https://ko-fi.com/arder1980");
-        coffee.Style = (Style)Application.Current.Resources["AccentButtonStyle"];
         coffee.Margin = new(0, 14, 0, 0);
         panel.Children.Add(coffee);
         panel.Children.Add(LinkButton("\uE71B", S.Project, page));
         panel.Children.Add(LinkButton("\uED15", S.Report, page + "/issues"));
         if (S.RightToLeft) panel.FlowDirection = FlowDirection.RightToLeft;
-        var dialog = new ContentDialog { XamlRoot = Root.XamlRoot, RequestedTheme = ElementTheme.Dark, Title = "YTM Player", Content = panel, CloseButtonText = S.Close };
+        var round = new Style(typeof(Button)) { BasedOn = (Style)Application.Current.Resources["DefaultButtonStyle"] };
+        round.Setters.Add(new Setter(Control.CornerRadiusProperty, new CornerRadius(18)));
+        var dialog = new ContentDialog { XamlRoot = Root.XamlRoot, RequestedTheme = ElementTheme.Dark, Title = "YTM Player", Content = panel, CloseButtonText = S.Close, CloseButtonStyle = round };
         try { await dialog.ShowAsync(); }
         catch (System.Runtime.InteropServices.COMException e) { Log.Write(e); } // one is already open
     }
@@ -321,7 +322,7 @@ public sealed partial class MainWindow : Window
         var row = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 10 };
         row.Children.Add(new FontIcon { Glyph = glyph, FontSize = 16 });
         row.Children.Add(new TextBlock { Text = text });
-        var button = new Button { Content = row, HorizontalAlignment = HorizontalAlignment.Stretch, HorizontalContentAlignment = HorizontalAlignment.Left };
+        var button = new Button { Content = row, CornerRadius = new(18), Padding = new(16, 8, 16, 8), HorizontalAlignment = HorizontalAlignment.Stretch, HorizontalContentAlignment = HorizontalAlignment.Left };
         button.Click += async (_, _) => await Windows.System.Launcher.LaunchUriAsync(new(url));
         return button;
     }
