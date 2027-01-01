@@ -10,19 +10,34 @@
     const p = document.getElementById('movie_player');
     return p && typeof p.getCurrentTime === 'function' ? p : null;
   };
-  const bar = () => $('ytmusic-player-bar');
+  // Google is moving accounts from the first of these players to the second; both have to work.
+  const bar = () => $('ytmusic-player-bar') || $('ytmusic-miniplayer');
   const num = (v) => (Number.isFinite(v) && v > 0 ? v : 0);
   const txt = (s) => { const e = bar()?.querySelector(s); return e ? (e.textContent || '').trim() : ''; };
   const call = (f, fallback) => { try { const r = f(); return r === undefined ? fallback : r; } catch { return fallback; } };
 
   // The page's own slider: it has its own loudness curve and the page remembers it between visits.
-  const slider = () => { const s = bar()?.querySelector('#volume-slider'); return s && Number.isFinite(s.value) ? s : null; };
+  const slider = () => {
+    const s = bar()?.querySelector('#volume-slider') || bar()?.querySelector('slider-shape input');
+    return s && Number.isFinite(Number(s.value)) ? s : null;
+  };
+  const setSlider = (s, v) => {
+    if (s instanceof HTMLInputElement) {
+      Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(s, String(v));
+      s.dispatchEvent(new Event('input', { bubbles: true }));
+      s.dispatchEvent(new Event('change', { bubbles: true }));
+    } else {
+      s.value = v;
+      s.dispatchEvent(new CustomEvent('change', { bubbles: true, composed: true }));
+    }
+  };
 
   function read() {
     const v = video(), p = api(), m = navigator.mediaSession?.metadata;
     const art = m?.artwork?.length ? m.artwork[m.artwork.length - 1].src : '';
     const title = m?.title || txt('.title');
-    const like = bar()?.querySelector('ytmusic-like-button-renderer')?.getAttribute('like-status') || '';
+    const like = bar()?.querySelector('ytmusic-like-button-renderer')?.getAttribute('like-status')
+      || (bar()?.querySelector('like-button-view-model button')?.getAttribute('aria-pressed') === 'true' ? 'LIKE' : '');
     return {
       title,
       artist: m?.artist || '',
@@ -31,7 +46,7 @@
       playing: !!v && !v.paused && !v.ended,
       position: num(call(() => p.getCurrentTime(), v?.currentTime)),
       duration: num(call(() => p.getDuration(), v?.duration)),
-      volume: Math.round(slider()?.value ?? call(() => p.getVolume(), (v?.volume ?? 1) * 100)),
+      volume: Math.round(Number(slider()?.value ?? call(() => p.getVolume(), (v?.volume ?? 1) * 100))),
       muted: !!call(() => p.isMuted(), v?.muted),
       like,
       ad: !!p?.classList.contains('ad-showing'),
@@ -62,8 +77,7 @@
       const p = api(), s = slider();
       if (s) {
         if (v > 0 && p?.isMuted?.()) p.unMute();
-        s.value = v;
-        s.dispatchEvent(new CustomEvent('change', { bubbles: true, composed: true }));
+        setSlider(s, v);
       } else if (p?.setVolume) { if (v > 0 && p.isMuted?.()) p.unMute(); p.setVolume(v); }
       else if (video()) video().volume = v / 100;
     },
@@ -71,7 +85,8 @@
     like() {
       press('ytmusic-like-button-renderer #button-shape-like button') ||
         press('ytmusic-like-button-renderer .like button') ||
-        press('ytmusic-like-button-renderer .like');
+        press('ytmusic-like-button-renderer .like') ||
+        press('like-button-view-model button');
     },
   };
 
@@ -79,12 +94,72 @@
     cmd(name, arg) { if (Object.hasOwn(commands, name)) { commands[name](arg); setTimeout(report, 60); } },
   });
 
-  // Thin dark scroll bars instead of the browser's wide ones.
-  try {
+  // ---- Scroll bars ----
+  // The page's main scroll bar runs over the player bar. It is replaced by a thin one that ends where the player begins.
+  function scrollBars() {
     const css = new CSSStyleSheet();
-    css.replaceSync('* { scrollbar-width: thin; scrollbar-color: #5a5a5a transparent; }');
+    css.replaceSync(`
+      html { scrollbar-width: none; --ytmusic-scrollbar-width: 0px !important; }
+      *:not(html)::-webkit-scrollbar { width: 8px; height: 8px; background: transparent; }
+      *:not(html)::-webkit-scrollbar-button { display: none; }
+      *:not(html)::-webkit-scrollbar-track, *:not(html)::-webkit-scrollbar-corner { background: transparent; }
+      *:not(html)::-webkit-scrollbar-thumb { background: #4d4d4d; border-radius: 4px; border: 2px solid transparent; background-clip: padding-box; }
+      *:not(html)::-webkit-scrollbar-thumb:hover { background-color: #8a8a8a; }
+      #tacet-scroll { position: fixed; right: 0; width: 12px; z-index: 2000; }
+      #tacet-scroll > div { position: absolute; right: 3px; width: 6px; min-height: 32px; border-radius: 3px; background: #5a5a5a; }
+      #tacet-scroll:hover > div, #tacet-scroll.held > div { right: 2px; width: 8px; border-radius: 4px; background: #9a9a9a; }`);
     document.adoptedStyleSheets = [...document.adoptedStyleSheets, css];
-  } catch { /* only looks */ }
+
+    const track = document.createElement('div'), thumb = document.createElement('div');
+    track.id = 'tacet-scroll';
+    track.append(thumb);
+    document.body.append(track);
+    const page = document.documentElement;
+    let grab = null;
+
+    const edge = (e, side, fallback) => {
+      const r = e?.getBoundingClientRect();
+      return r && r.height > 0 && r.top < innerHeight && r.bottom > 0 ? r[side] : fallback;
+    };
+    const measure = () => {
+      const top = edge($('ytmusic-nav-bar'), 'bottom', 0), bottom = edge(bar(), 'top', innerHeight);
+      const room = Math.max(0, bottom - top), range = page.scrollHeight - innerHeight;
+      const size = Math.max(32, room * innerHeight / page.scrollHeight);
+      return { top, room, range, size };
+    };
+    const draw = () => {
+      const { top, room, range, size } = measure();
+      const show = range > 4 && room > 80 && getComputedStyle(page).overflowY !== 'hidden' && getComputedStyle(document.body).overflowY !== 'hidden';
+      track.style.display = show ? '' : 'none';
+      if (!show) return;
+      track.style.top = top + 'px';
+      track.style.height = room + 'px';
+      thumb.style.height = size + 'px';
+      thumb.style.top = (room - size) * Math.min(1, scrollY / range) + 'px';
+    };
+    track.addEventListener('pointerdown', (e) => {
+      if (e.button !== 0) return;
+      e.preventDefault();
+      if (e.target === track) { scrollBy({ top: (e.offsetY < thumb.offsetTop ? -0.9 : 0.9) * innerHeight, behavior: 'smooth' }); return; }
+      grab = { y: e.clientY, from: scrollY };
+      track.setPointerCapture(e.pointerId);
+      track.classList.add('held');
+    });
+    track.addEventListener('pointermove', (e) => {
+      if (!grab) return;
+      const { room, range, size } = measure();
+      scrollTo({ top: grab.from + (e.clientY - grab.y) * range / Math.max(1, room - size), behavior: 'instant' });
+    });
+    const release = () => { grab = null; track.classList.remove('held'); };
+    track.addEventListener('pointerup', release);
+    track.addEventListener('lostpointercapture', release);
+    addEventListener('scroll', draw, { passive: true });
+    addEventListener('resize', draw);
+    setInterval(draw, 400); // the page grows and the player bar slides in without any event
+    draw();
+  }
+  const start = () => { try { scrollBars(); } catch (e) { console.warn('Tacet: scroll bars', e); } };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 
   // Media events do not bubble, but they can be captured.
   for (const e of ['play', 'pause', 'ended', 'seeked', 'volumechange', 'durationchange'])

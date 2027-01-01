@@ -19,7 +19,6 @@ namespace Tacet.Popup;
 public sealed partial class PopupWindow : Window
 {
     private const int WidthDip = 420, HeightDip = 142, MarginDip = 12, SlideDip = 28;
-    private static readonly SolidColorBrush White = new(Colors.White), Red = new(Color.FromArgb(255, 255, 78, 69));
 
     private readonly Settings _settings;
     private readonly nint _hwnd;
@@ -48,9 +47,10 @@ public sealed partial class PopupWindow : Window
         var style = (long)Native.GetWindowLongPtr(_hwnd, Native.GWL_EXSTYLE);
         Native.SetWindowLongPtr(_hwnd, Native.GWL_EXSTYLE,
             (nint)(style | Native.WS_EX_TOOLWINDOW | Native.WS_EX_NOACTIVATE | Native.WS_EX_LAYERED));
-        int round = 2, border = 0x00303030, dark = 1;
+        int round = 2, dark = 1;
         _ = Native.DwmSetWindowAttribute(_hwnd, 33, ref round, 4);
-        _ = Native.DwmSetWindowAttribute(_hwnd, 34, ref border, 4);
+        Native.HideBorder(_hwnd);
+        SystemBackdrop = new DarkAcrylic();
         _ = Native.DwmSetWindowAttribute(_hwnd, 20, ref dark, 4);
 
         _proc = (h, msg, w, l, _, _) => msg == Native.WM_MOUSEACTIVATE ? 3 /* MA_NOACTIVATE */ : Native.DefSubclassProc(h, msg, w, l);
@@ -90,7 +90,8 @@ public sealed partial class PopupWindow : Window
         SubtitleText.Text = s.Ad ? "" : s.Subtitle;
         PlayButton.Content = s.Playing ? "\uF8AE" : "\uF5B0";
         ToolTipService.SetToolTip(PlayButton, s.Playing ? S.Pause : S.Play);
-        LikeButton.Foreground = s.Liked ? Red : White;
+        LikeFilled.Visibility = s.Liked ? Visibility.Visible : Visibility.Collapsed;
+        LikeOutline.Visibility = s.Liked ? Visibility.Collapsed : Visibility.Visible;
         MuteButton.Content = s.Muted || s.Volume == 0 ? "\uE74F" : "\uE767";
         VolumeBar.Value = s.Muted ? 0 : s.Volume / 100.0;
         ProgressLine.IsSeekable = s is { Ad: false, Duration: > 0 };
@@ -107,7 +108,7 @@ public sealed partial class PopupWindow : Window
         var art = url.Length > 0 ? await CoverArt.LoadAsync(url) : null;
         if (_art != url) return; // a newer song overtook this download
         CoverBrush.ImageSource = art?.Image;
-        TintStop.Color = art?.Tint ?? CoverArt.DefaultTint;
+        TintStop.Color = (art?.Tint ?? CoverArt.DefaultTint) with { A = 150 }; // the blurred desktop shows through
     }
 
     // ---- Coming and going ----
@@ -202,8 +203,7 @@ public sealed partial class PopupWindow : Window
 
     private void ShowPin()
     {
-        PinButton.Content = _settings.PopupPinned ? "\uE840" : "\uE718";
-        PinButton.Foreground = _settings.PopupPinned ? Red : White;
+        PinButton.Content = _settings.PopupPinned ? "\uE841" : "\uE718";
         ToolTipService.SetToolTip(PinButton, _settings.PopupPinned ? S.Unpin : S.Pin);
     }
 

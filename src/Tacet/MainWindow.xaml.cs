@@ -32,6 +32,7 @@ public sealed partial class MainWindow : Window
         Handle = WinRT.Interop.WindowNative.GetWindowHandle(this);
 
         ExtendsContentIntoTitleBar = true;
+        Native.HideBorder(Handle);
         SetTitleBar(DragArea);
         var bar = AppWindow.TitleBar;
         bar.PreferredHeightOption = TitleBarHeightOption.Tall;
@@ -81,7 +82,7 @@ public sealed partial class MainWindow : Window
     private void FitCaptionButtons()
     {
         if (Root.XamlRoot is { RasterizationScale: > 0 } x)
-            CaptionSpace.Width = new(Math.Max(0, AppWindow.TitleBar.RightInset / x.RasterizationScale));
+            CaptionSpace.Width = new(Math.Max(148, AppWindow.TitleBar.RightInset / x.RasterizationScale)); // the inset is sometimes reported as 0
     }
 
     private void RestorePlace()

@@ -80,6 +80,13 @@ internal static partial class Native
         return LoadImageW(0, Path.Combine(AppContext.BaseDirectory, "Assets", file), 1, size, size, 0x10);
     }
 
+    /// <summary>Removes the thin line in the accent colour that Windows 11 draws around a window.</summary>
+    public static void HideBorder(nint hwnd)
+    {
+        var none = unchecked((int)0xFFFFFFFE); // DWMWA_COLOR_NONE
+        _ = DwmSetWindowAttribute(hwnd, 34 /* DWMWA_BORDER_COLOR */, ref none, 4);
+    }
+
     /// <summary>A full-screen game, film or presentation is running: no pop-ups then.</summary>
     public static bool FullScreenAppRunning() =>
         SHQueryUserNotificationState(out var s) == 0 && s is 2 or 3 or 4;
